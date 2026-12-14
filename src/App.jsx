@@ -109,9 +109,12 @@ function CopyButton({ text }) {
     try { await navigator.clipboard.writeText(text); setDone(true); setTimeout(() => setDone(false), 1800) } catch { /* ignore */ }
   }
   return (
-    <button onClick={copy} className="rounded-lg border border-line bg-white px-3 py-1.5 text-sm font-semibold hover:border-brand hover:text-brand">
-      {done ? 'Copied' : 'Copy email'}
-    </button>
+   <button
+  onClick={copy}
+  className="rounded-lg border-0 bg-[#2447F5] px-3 py-1.5 text-sm font-semibold text-white hover:bg-blue-800"
+>
+  {done ? 'Copied!' : 'Copy email'}
+</button>
   )
 }
 
@@ -121,7 +124,7 @@ export default function App() {
     <>
       <header className="sticky top-0 z-20 border-b border-line bg-paper/90 backdrop-blur">
         <nav className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3" aria-label="Main">
-          <a href="#top" className="font-display text-lg font-extrabold">Himanshu Ahirwar</a>
+          <a href="#top" className="font-display text-3xl font-extrabold">Himanshu Ahirwar</a>
           <ul className="hidden gap-7 text-[15px] font-semibold text-ink/75 md:flex">
             {NAV.map(([l, h]) => <li key={h}><a className="hover:text-brand" href={h}>{l}</a></li>)}
           </ul>
@@ -217,7 +220,7 @@ export default function App() {
             <div className="mt-8 grid gap-4 sm:grid-cols-3">
               <div className="rounded-xl border border-white/15 p-5">
                 <p className="text-sm text-white/60">Email</p>
-                <a className="mt-1 block break-all font-display text-lg font-bold hover:text-emerald-300" href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
+                <a className="mt-1 block break-all font-display text-lg font-bold hover:text-emerald-" href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
                 <div className="mt-3"><CopyButton text={PROFILE.email} /></div>
               </div>
               <div className="rounded-xl border border-white/15 p-5">
