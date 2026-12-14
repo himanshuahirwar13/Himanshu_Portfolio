@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 html { scroll-behavior: smooth; }
-body { @apply bg-green-500 text-ink font-sans antialiased; }
+body { @apply bg-white text-ink font-sans antialiased; }
 :focus-visible { outline: 3px solid #2447F5; outline-offset: 3px; border-radius: 6px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
 @keyframes blink { 50% { opacity: 0; } }
