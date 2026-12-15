@@ -122,15 +122,42 @@ function CopyButton({ text }) {
 export default function App() {
   return (
     <>
-      <header className="sticky top-0 z-20 border-b border-line bg-paper/90 backdrop-blur">
-        <nav className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3" aria-label="Main">
-          <a href="#top" className="font-display text-3xl font-extrabold">Himanshu Ahirwar</a>
-          <ul className="hidden gap-7 text-[15px] font-semibold text-ink/75 md:flex">
-            {NAV.map(([l, h]) => <li key={h}><a className="hover:text-brand" href={h}>{l}</a></li>)}
-          </ul>
-          <a href={PROFILE.resume} download className="rounded-lg bg-brand px-4 py-2 text-sm font-bold text-white hover:bg-brand/90">Download resume</a>
-        </nav>
-      </header>
+    
+<header className="sticky top-0 z-20 border-b border-line bg-paper/90 backdrop-blur">
+  <nav
+    className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-5 sm:py-4"
+    aria-label="Main"
+  >
+    {/* Logo / Name */}
+    <a
+      href="#top"
+      className="min-w-0 font-display text-lg font-extrabold leading-tight sm:text-2xl lg:text-3xl"
+    >
+      Himanshu Ahirwar
+    </a>
+
+    {/* Desktop Navigation */}
+    <ul className="hidden items-center gap-5 text-sm font-semibold text-ink/75 lg:flex xl:gap-7">
+      {NAV.map(([l, h]) => (
+        <li key={h}>
+          <a className="whitespace-nowrap transition-colors hover:text-brand" href={h}>
+            {l}
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    {/* Resume Button */}
+    <a
+      href={PROFILE.resume}
+      download
+      className="inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-lg bg-brand px-3 py-2 text-xs font-bold text-white transition-colors hover:bg-brand/90 sm:px-4 sm:py-2.5 sm:text-sm"
+    >
+      Download resume
+    </a>
+  </nav>
+</header>
+
 
       <main id="top">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-14 lg:grid-cols-[1.1fr_.9fr] lg:pt-20">
