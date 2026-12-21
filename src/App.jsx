@@ -9,7 +9,7 @@ const PROFILE = {
   phone: '+91 9806724786',
   resume: '/Himanshu_Ahirwar_Resume.pdf',
   summary:
-    'I have 2.5 years of experience keeping BFSI loan-processing applications stable, available and within SLA in live production. I triage fast, find the root cause with logs, monitoring and SQL, and keep every team informed until the issue is closed.',
+    'I have 2.5 years of application support experience, primarily supporting BFSI loan-processing applications in live production. My support skills are transferable across domains, and I am comfortable working with applications in any industry. I triage incidents, investigate issues using logs, monitoring and SQL, and coordinate with teams through resolution.',
 }
 
 const SKILLS = [
@@ -28,7 +28,7 @@ const EXPERIENCE = {
   place: 'Bengaluru, India',
   groups: [
     { title: 'Incident and production support', points: [
-      'Resolve L1/L2 production incidents for BFSI loan-processing applications within SLA, protecting daily loan operations and customer-facing journeys.',
+      'Resolve L1/L2 production incidents for business-critical applications within SLA, supporting service availability and smooth business operations.',
       'Troubleshoot failed transactions, timeouts, service failures and application errors using a structured, repeatable approach.',
       'Perform impact analysis, fix in-scope issues independently and escalate to Development, Database or Infrastructure teams with complete evidence.' ] },
     { title: 'Monitoring and backend troubleshooting', points: [
@@ -69,7 +69,7 @@ const NAV = [['Skills', '#skills'], ['Experience', '#experience'], ['How I work'
 /* ---------- Small pieces ---------- */
 function Section({ id, title, intro, children }) {
   return (
-    <section id={id} className="scroll-mt-20 border-t border-line py-16 sm:py-20">
+    <section id={id} className="scroll-mt-28 sm:scroll-mt-32 border-t border-line py-16 sm:py-20">
       <div className="mx-auto max-w-6xl px-5">
         <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">{title}</h2>
         {intro && <p className="mt-3 max-w-2xl text-lg text-ink/70">{intro}</p>}
@@ -82,23 +82,93 @@ function Section({ id, title, intro, children }) {
 function TriageConsole() {
   const reduce = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const [shown, setShown] = useState(reduce ? TRIAGE_LOG.length : 0)
+
   useEffect(() => {
     if (shown >= TRIAGE_LOG.length) return
-    const id = setTimeout(() => setShown((n) => n + 1), shown === 0 ? 700 : 900)
+    const id = setTimeout(() => setShown((n) => n + 1), shown === 0 ? 450 : 550)
     return () => clearTimeout(id)
   }, [shown])
+
+  const labels = {
+    alert: 'ALERT',
+    trace: 'TRACE',
+    logs: 'LOGS',
+    verify: 'SQL CHECK',
+    act: 'ACTION',
+    ticket: 'TICKET',
+  }
+
   return (
-    <div className="overflow-hidden rounded-2xl bg-ink text-white shadow-2xl shadow-ink/20" aria-label="Illustrative triage flow">
-      <div className="flex items-center justify-between border-b border-white/10 px-5 py-3">
-        <span className="font-display text-sm font-semibold">How a loan-app incident moves</span>
-        <span className="flex items-center gap-2 text-xs text-white/60"><span className="h-2 w-2 rounded-full bg-ok" />illustrative</span>
+    <div
+      className="overflow-hidden rounded-2xl border border-white/10 bg-[#101827] text-white shadow-2xl shadow-ink/25"
+      aria-label="Illustrative production incident triage flow"
+    >
+      <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
+        <div>
+          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-emerald-300">Live support workflow</p>
+          <h2 className="mt-1 font-display text-base font-bold">Production incident triage</h2>
+        </div>
+        <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1.5 text-[11px] font-semibold text-emerald-300">
+          <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-300" />
+          DEMO
+        </span>
       </div>
-      <ol className="min-h-[15.5rem] space-y-2.5 px-5 py-5 font-mono text-[13px] leading-6">
-        {TRIAGE_LOG.slice(0, shown).map(([k, v]) => (
-          <li key={k} className="flex gap-3"><span className="w-14 shrink-0 text-emerald-300">{k}</span><span className="text-white/90">{v}</span></li>
-        ))}
-        {shown < TRIAGE_LOG.length && <li className="text-white/50"><span className="caret">▍</span></li>}
-      </ol>
+
+      <div className="px-5 py-4">
+        <div className="mb-3 grid grid-cols-3 gap-2">
+          <div className="rounded-lg bg-white/[0.06] px-3 py-2">
+            <p className="text-[10px] uppercase tracking-wide text-white/45">System</p>
+            <p className="mt-1 text-xs font-semibold text-white/90">Business app</p>
+          </div>
+          <div className="rounded-lg bg-white/[0.06] px-3 py-2">
+            <p className="text-[10px] uppercase tracking-wide text-white/45">Priority</p>
+            <p className="mt-1 text-xs font-semibold text-amber-300">P2 · High</p>
+          </div>
+          <div className="rounded-lg bg-white/[0.06] px-3 py-2">
+            <p className="text-[10px] uppercase tracking-wide text-white/45">SLA</p>
+            <p className="mt-1 text-xs font-semibold text-emerald-300">Tracking</p>
+          </div>
+        </div>
+
+        <ol className="space-y-2">
+          {TRIAGE_LOG.map(([key, value], index) => {
+            const visible = index < shown
+            return (
+              <li
+                key={key}
+                className={`grid grid-cols-[5.25rem_1fr] items-center gap-3 rounded-lg border px-3 py-2.5 transition-all duration-300 ${
+                  visible
+                    ? 'translate-y-0 border-white/10 bg-white/[0.055] opacity-100'
+                    : 'translate-y-1 border-transparent bg-white/[0.025] opacity-35'
+                }`}
+              >
+                <span className="font-mono text-[10px] font-bold tracking-wide text-emerald-300">
+                  {labels[key]}
+                </span>
+                <span className="text-xs leading-5 text-white/85">
+                  {visible ? value : 'Waiting for previous check…'}
+                </span>
+              </li>
+            )
+          })}
+        </ol>
+
+        <div className="mt-4 border-t border-white/10 pt-3">
+          <div className="mb-2 flex items-center justify-between text-[10px] font-medium text-white/50">
+            <span>Incident handling progress</span>
+            <span className="font-mono text-emerald-300">{Math.round((shown / TRIAGE_LOG.length) * 100)}%</span>
+          </div>
+          <div className="h-1.5 overflow-hidden rounded-full bg-white/10">
+            <div
+              className="h-full rounded-full bg-emerald-400 transition-all duration-500"
+              style={{ width: `${(shown / TRIAGE_LOG.length) * 100}%` }}
+            />
+          </div>
+          <p className="mt-2 text-[10px] text-white/45">
+            Detect → Investigate → Validate → Resolve → Document
+          </p>
+        </div>
+      </div>
     </div>
   )
 }
@@ -160,13 +230,13 @@ export default function App() {
 
 
       <main id="top">
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-14 lg:grid-cols-[1.1fr_.9fr] lg:pt-20">
+        <div className="mx-auto grid max-w-6xl items-start gap-12 px-5 pb-20 pt-14 lg:grid-cols-[1.1fr_.9fr] lg:pt-20">
           <div>
             <p className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3 py-1 text-sm font-semibold">
               <span className="h-2 w-2 rounded-full bg-ok" /> Open to new opportunities · Ready to relocate anywhere
             </p>
             <h1 className="mt-6 font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl">
-              I keep loan applications running when production breaks.
+              I keep business-critical applications running when production breaks.
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink/75">{PROFILE.summary}</p>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -175,15 +245,15 @@ export default function App() {
               <a href={`tel:${PROFILE.phone.replace(/\s/g, '')}`} className="rounded-lg border border-ink/20 bg-white px-5 py-3 font-bold hover:border-brand hover:text-brand">Call {PROFILE.phone}</a>
             </div>
             <dl className="mt-10 flex flex-wrap gap-x-10 gap-y-4">
-              {[['Role', 'Application Support, L1/L2'], ['Experience', '2.5 years'], ['Domain', 'BFSI loan applications']].map(([k, v]) => (
+              {[['Role', 'Application Support, L1/L2'], ['Experience', '2.5 years'], ['Domain', 'Open to all domains']].map(([k, v]) => (
                 <div key={k}><dt className="text-sm text-ink/60">{k}</dt><dd className="font-display text-lg font-bold">{v}</dd></div>
               ))}
             </dl>
           </div>
-          <TriageConsole />
+          <div className="w-full self-start lg:-translate-y-6"><TriageConsole /></div>
         </div>
 
-        <Section id="skills" title="Skills" intro="The tools and practices I use every day in live production.">
+        <Section id="skills" title="Skills" intro="The tools and practices I use to support applications, troubleshoot incidents and maintain production stability across domains.">
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {SKILLS.map((s) => (
               <div key={s.title} className="rounded-xl border border-line bg-white p-5">
@@ -240,10 +310,10 @@ export default function App() {
           </div>
         </Section>
 
-        <section id="contact" className="scroll-mt-20 bg-ink py-16 text-white sm:py-20">
+        <section id="contact" className="scroll-mt-28 sm:scroll-mt-32 bg-ink py-16 text-white sm:py-20">
           <div className="mx-auto max-w-6xl px-5">
-            <h2 className="font-display text-3xl font-extrabold sm:text-4xl">Let's talk about your support team</h2>
-            <p className="mt-3 max-w-2xl text-lg text-white/70">Hiring for application support, L1/L2 production support or incident management? Location is no problem for me. I am comfortable relocating. Send me a message or call.</p>
+            <h2 className="font-display text-3xl font-extrabold sm:text-4xl">Let's talk about your application support needs</h2>
+            <p className="mt-3 max-w-2xl text-lg text-white/70">Hiring for application support, L1/L2 production support or incident management? My professional experience is in the BFSI domain, but I am comfortable supporting applications across any domain and learning new business processes. I am open to relocation. Send me a message or call.</p>
             <div className="mt-8 grid gap-4 sm:grid-cols-3">
               <div className="rounded-xl border border-white/15 p-5">
                 <p className="text-sm text-white/60">Email</p>
